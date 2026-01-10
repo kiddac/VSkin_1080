@@ -430,6 +430,7 @@
 	<screen name="PermanentVfdClockMenu" position="0,0" size="1920,1080" backgroundColor="transparent" flags="wfNoBorder">
 		<panel name="Setup-Default"/>
 	</screen>
+	
 	<screen name="EPGMainSetup" position="0,0" size="1920,1080" backgroundColor="transparent" flags="wfNoBorder">
 		<panel name="Setup-Default"/>
 		<widget name="status" position="1383,428" size="417,166" font="Regular;36" foregroundColor="fg1" backgroundColor="bg-mm-dark" transparent="1"/>

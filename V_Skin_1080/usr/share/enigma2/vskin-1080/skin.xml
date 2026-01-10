@@ -164,7 +164,7 @@
 		</borderset>
 	</windowstyle>
 	<windowstyle type="skinned" id="1">
-		<color name="Background" color="messageboxbg"/>
+		<color name="Background" color="black"/>
 		<color name="LabelForeground" color="messagebox-text"/>
 		<color name="ListboxBackground" color="messageboxbg"/>
 		<color name="ListboxForeground" color="messagebox-list"/>

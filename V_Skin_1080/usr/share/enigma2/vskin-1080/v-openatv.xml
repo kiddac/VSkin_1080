@@ -640,73 +640,93 @@ self["menu"].l.setFont(0, gFont("Regular", 33))</applet>
 		<panel name="New-Buttons-Bot"/>
 	</screen>
 	<!-- MessageBox.py -->
-	<screen name="MessageBox" position="center,center" size="960,100" title="Message">
+	<screen name="MessageBox" position="center,center" size="1200,600" title="Message">
 		<widget name="ErrorPixmap" conditional="ErrorPixmap" pixmap="icons/input_error.png" position="15,0" size="53,53" alphatest="blend"/>
 		<widget name="QuestionPixmap" conditional="QuestionPixmap" pixmap="icons/input_question.png" position="15,0" size="53,53" alphatest="blend"/>
 		<widget name="InfoPixmap" conditional="InfoPixmap" pixmap="icons/input_info.png" position="15,0" size="53,53" alphatest="blend"/>
 		<widget name="icon" conditional="icon" position="15,0" size="53,53" pixmaps="icons/input_question.png,icons/input_info.png,icons/input_info.png,icons/input_error.png,icons/input_info.png" alphatest="blend" scale="1" transparent="1"/>
-		<widget name="text" position="0,0" size="870,0" font="Regular;33"/>
-		<widget name="list" position="0,0" size="870,0" conditional="list" font="Regular;33" textOffset="15,3" backgroundColor="messageboxbg" transparent="1" itemHeight="45"/>
+		<widget name="text" position="98,0" size="1800,0" font="Regular;33"/>
+		<widget name="list" position="0,0" size="1800,0" conditional="list" font="Regular;33" textOffset="15,15" backgroundColor="messageboxbg" transparent="1" itemHeight="75"/>
 		<applet type="onLayoutFinish">
-from enigma import getDesktop, eSize, ePoint
-margin = 9 
-separator = 30
-desktop_w = getDesktop(0).size().width()
-desktop_h = getDesktop(0).size().height()
-itemheight = 45
-pixmapWidth = 53
-pixmapHeight = 53
-pixmapMargin = 45
-		
-textsize = (0, 0)
+from __future__ import division
+from enigma import eSize, ePoint, getDesktop
 
-if "text" in self and self["text"].instance:
-    if self["text"].text:
-        textsize = self["text"].getSize()
-        if textsize[0] &lt; textsize[1]:
-            textsize = (textsize[1], textsize[0] + 10)
-				
-listcount = 0
-listLen = len(self.list) if hasattr(self, "list") and self.list is not None else 0
-listMaxItems = int(desktop_h * 0.8 - textsize[1]) // itemheight
-scrollbar = 10
+# Offsets and minimums
+offset_listposx = 15
+offset_listwidth = 15
+offset_listheight = 75
+offset_textwidth = 98
+offset_textheight = 45
+min_width = 960
+min_height = 75
+offset = 45
 
-listWidth = 0
+# Desktop size
+deskwidth = getDesktop(0).size().width()
+deskheight = getDesktop(0).size().height()
 
-if "list" in self and self["list"].instance:
-    listWidth = self["list"].instance.size().width()
+# Text widget size
+
+textsize = self["text"].getSize()
+textwidth = textsize[0] + offset_textwidth
+textheight = textsize[1] + offset_textheight
+
+textwidth = max(textwidth, min_width)
+textheight = max(textheight, min_height)
+
+# List widget size
+listwidth = 0
+listheight = 0
+if self.list:
     try:
-        listWidth = int(min(self["list"].instance.getMaxItemTextWidth() + scrollbar, desktop_w * 0.9))
+        longest_item = max(len(i[0]) for i in self.list)
+        listwidth = longest_item * offset_listwidth
+        listheight = len(self.list) * offset_listheight
     except Exception as e:
-        print("Error getting list width:", e)
+        print("*** list size error ***", e)
 
-count = min(listLen, listMaxItems)
+# Constrain list height
+maxheight = int(deskheight * 0.75) - textheight - (offset_textheight * 2)
+if listheight &gt; maxheight:
+    listheight = maxheight
 
-if textsize[1] and textsize[0] &lt; listWidth:
-    textsize = (listWidth, textsize[1])
-	
-width = max(listWidth, textsize[0])
-listsize = (width, listMaxItems * itemheight)
-listPos = separator + (textsize[1] if textsize[1] &gt; 0 else 0)
+# Window width
+if textwidth &gt; listwidth:
+    wsizex = textwidth + (offset_listposx * 2)
+else:
+    textwidth = listwidth
+    wsizex = listwidth + (offset_listposx * 2)
 
-# resize label
-if "text" in self and self["text"].instance:
-    self["text"].instance.resize(eSize(*textsize))
-    self["text"].instance.move(ePoint(margin + pixmapWidth + pixmapMargin, 0))
-	
-# move list
-if "list" in self and self["list"].instance:
-    self["list"].instance.resize(eSize(*listsize))
-    self["list"].instance.move(ePoint(margin + pixmapWidth + pixmapMargin, listPos))
+# Window height
+wsizey = textheight + listheight
 
-wsizex = margin * 2 + width + pixmapWidth + pixmapMargin
-wsizey = max(listPos + (count * itemheight) + margin, pixmapMargin * 2 + pixmapHeight)
+# Ensure not wider than screen
+if wsizex &gt; deskwidth:
+    textwidth = 1800
+    listwidth = 1800
+
+# Apply window size
 wsize = (wsizex, wsizey)
+self.instance.resize(eSize(*wsize))
 
-if self.instance:
-    self.instance.resize(eSize(*wsize))
-    # Center window
-    self.instance.move(ePoint((desktop_w - wsizex) // 2, (desktop_h - wsizey) // 2))
+# Resize text widget
+self["text"].instance.resize(eSize(textwidth, textheight))
+
+# Move and resize list widget
+if self.list:
+    text_pos = self["text"].getPosition()
+    text_size = self["text"].getSize()
+    new_y = text_pos[1] + text_size[1] + offset
+    listsize = (wsizex - (offset_listposx * 2), listheight)
+    self["list"].instance.move(ePoint(offset_listposx, new_y))
+    self["list"].instance.resize(eSize(*listsize))
+
+# Center window
+newwidth = wsize[0]
+newheight = wsize[1]
+self.instance.move(ePoint(int((deskwidth - newwidth) // 2), int((deskheight - newheight) // 2)
+))
+
 </applet>
 
 	</screen>
