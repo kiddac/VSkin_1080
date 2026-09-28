@@ -1,7 +1,7 @@
 <skin>
 	<!-- backgrounds -->
 	<screen name="vbackground">
-		<ePixmap pixmap="v-backgrounds/main-bg.jpg" position="0,0" size="1920,1080" zPosition="-2"/>
+		<ePixmap pixmap="v-backgrounds/main-bg.png" alphatest="blend" position="0,0" size="1920,1080" zPosition="-2"/>
 	</screen>
 	<screen name="fake-tv-screens">
 		<ePixmap pixmap="v-backgrounds/description-box-bg.png" position="0,0" alphatest="blend" size="1365,312" zPosition="-1"/>

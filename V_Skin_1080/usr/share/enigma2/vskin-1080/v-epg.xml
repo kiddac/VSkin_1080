@@ -154,7 +154,7 @@
 	</screen>
 	<!--EPG with no video picture in graphic-->
 	<screen name="GraphicalEPG1" position="0,0" size="1920,1080" backgroundColor="black" transparent="0" flags="wfNoBorder">
-		<ePixmap pixmap="v-backgrounds/main-bg.jpg" position="0,0" size="1920,1080" transparent="0" zPosition="-2"/>
+		<ePixmap pixmap="v-backgrounds/main-bg.png" alphatest="blend" position="0,0" size="1920,1080" transparent="0" zPosition="-2"/>
 		<!-- loading epg text -->
 		<widget name="lab1" position="0,135" size="1920,846" font="Regular;36" foregroundColor="fg1" backgroundColor="bg-mm" valign="center" halign="center" transparent="1" zPosition="3"/>
 		<!-- bouquet name -->
@@ -188,7 +188,7 @@
 	</screen>
 	<!--EPG with no video picture in graphic - with sky tabs -->
 	<screen name="GraphicalEPG2" position="0,0" size="1920,1080" backgroundColor="black" transparent="0" flags="wfNoBorder">
-		<ePixmap pixmap="v-backgrounds/main-bg.jpg" position="0,0" size="1920,1080" transparent="0" zPosition="-2"/>
+		<ePixmap pixmap="v-backgrounds/main-bg.png" alphatest="blend" position="0,0" size="1920,1080" transparent="0" zPosition="-2"/>
 		<!-- loading epg text -->
 		<widget name="lab1" position="0,135" size="1920,846" font="Regular;36" foregroundColor="fg1" backgroundColor="bg-mm" valign="center" halign="center" transparent="1" zPosition="3"/>
 		<!-- sky tabs -->

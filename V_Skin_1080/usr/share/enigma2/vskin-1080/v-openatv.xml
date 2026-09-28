@@ -1179,7 +1179,7 @@ self["output"].l.setFont(1, gFont("Regular", 27))</applet>
 	<screen name="Standby" flags="wfNoBorder" position="fill" title="Standby" backgroundColor="black"/>
 	<!-- shutdown screen -->
 	<screen name="QuitMainloopScreen" flags="wfNoBorder" position="fill">
-		<ePixmap pixmap="v-backgrounds/reboot.jpg" position="0,0" size="1920,1080" alphatest="blend" zPosition="10"/>
+		<ePixmap pixmap="v-backgrounds/reboot.png" position="0,0" size="1920,1080" alphatest="blend" zPosition="10"/>
 		<widget name="text" position="center,780" size="1080,150" font="Regular;33" foregroundColor="fg1" backgroundColor="reboot" halign="center" transparent="1" zPosition="11"/>
 	</screen>
 	<!-- **************************************************** -->
